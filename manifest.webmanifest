@@ -1,0 +1,16 @@
+{
+  "name": "RoomScan 3D",
+  "short_name": "RoomScan",
+  "description": "Scan rooms with your phone and see them in 3D.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E4E8E1",
+  "theme_color": "#16222D",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

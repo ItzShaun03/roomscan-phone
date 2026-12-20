@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#16222D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RoomScan" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>RoomScan 3D</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="viewer-ui" class="panel">
+    <div class="actions">
+      <h1>RoomScan 3D</h1>
+    </div>
+    <div class="actions">
+      <button id="btn-scan" class="primary">Start scan</button>
+      <button id="btn-top">Top view</button>
+      <button id="btn-sample">Load sample</button>
+    </div>
+    <ul id="room-list" class="rooms"></ul>
+    <div class="actions">
+      <button id="btn-png">Export PNG</button>
+      <button id="btn-json">Export JSON</button>
+      <button id="btn-clear">Clear all</button>
+    </div>
+    <p class="note">Rooms are saved on this phone. Each scan session uses its own coordinates, so rooms from different sessions are shown side by side, not aligned.</p>
+  </section>
+
+  <section id="ar-ui" class="ar" hidden>
+    <div id="hud" class="hud">Starting AR…</div>
+    <div class="ar-actions">
+      <button id="ar-add" class="primary">Add corner</button>
+      <button id="ar-door">Add doorway</button>
+      <button id="ar-undo">Undo</button>
+      <button id="ar-ceiling">Measure ceiling</button>
+      <button id="ar-finish">Finish room</button>
+      <button id="ar-exit">Exit scan</button>
+    </div>
+  </section>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
