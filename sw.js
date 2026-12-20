@@ -1,5 +1,5 @@
 // Network-first cache so the app opens offline after one visit.
-const CACHE = 'roomscan-v2';
+const CACHE = 'roomscan-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const HOSTS = [self.location.origin, 'https://cdn.jsdelivr.net'];
 

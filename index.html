@@ -9,65 +9,85 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>RoomScan</title>
+<title>RoomScan 2D</title>
 <style>
-:root{--paper:#E4E8E1;--ink:#16222D;--muted:#56626C;--acc:#8A6A00;--rule:rgba(22,34,45,.16)}
+:root{--paper:#E4E8E1;--ink:#16222D;--muted:#56626C;--acc:#8A6A00;--rule:rgba(22,34,45,.16);--card:#F7F9F5}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 Roboto,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--paper);z-index:2}
-h1{font-size:17px;margin:0}
-h2{font-size:14px;margin:16px 0 6px}
-.compass{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
-#rose{width:42px;height:42px;transition:transform .15s linear}
-main{position:absolute;top:calc(56px + env(safe-area-inset-top));bottom:calc(60px + env(safe-area-inset-bottom));left:0;right:0}
-.tab{display:none;position:absolute;inset:0;overflow:auto;padding:12px 14px}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:14px/1.45 Roboto,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+header{position:fixed;inset:0 0 auto 0;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);z-index:2;background:var(--paper)}
+h1{font-size:16px;margin:0}
+h2{font-size:12px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.hd{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#rose{width:36px;height:36px;transition:transform .15s linear}
+main{position:absolute;top:calc(52px + env(safe-area-inset-top));bottom:calc(56px + env(safe-area-inset-bottom));left:0;right:0}
+.tab{display:none;position:absolute;inset:0;overflow:auto;padding:10px 12px}
 .tab.on{display:block}
-#t-3d{overflow:hidden}
-#v3d{position:absolute;inset:0}
-.float{position:absolute;right:14px;bottom:14px}
-button{min-height:40px;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-button.pri,button.on{background:var(--ink);color:var(--paper)}
+button{min-height:38px;padding:6px 10px;border:1px solid var(--ink);border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+button.on,button.pri{background:var(--ink);color:var(--paper)}
 button:disabled{opacity:.4}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,select{font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:#F7F9F5;max-width:120px;min-height:36px}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
-.cam{position:relative;aspect-ratio:3/4;max-height:42vh;margin:0 auto;background:#0C1218;border-radius:10px;overflow:hidden}
+input,select{font:inherit;padding:5px 7px;border:1px solid var(--rule);border-radius:7px;background:var(--card);max-width:110px;min-height:34px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+canvas#plan{width:100%;height:52vh;background:#EEF1EC;border:1px solid var(--rule);border-radius:10px;touch-action:none;display:block}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 3px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:500}
+.note{color:var(--muted);font-size:12.5px;margin:4px 0}
+.cam{position:relative;aspect-ratio:4/3;background:#0C1218;border-radius:10px;overflow:hidden}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%}
 .cam video{object-fit:cover}
-.chip{position:absolute;left:8px;bottom:8px;background:rgba(22,34,45,.85);color:#fff;padding:4px 8px;border-radius:6px;font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
-th{color:var(--muted);font-weight:500}
-.note{color:var(--muted);font-size:13px;margin:6px 0}
-canvas#plan{width:100%;height:44vh;background:#EEF1EC;border:1px solid var(--rule);border-radius:10px;touch-action:none;display:block}
-.toast{position:fixed;left:14px;right:14px;top:calc(64px + env(safe-area-inset-top));background:var(--ink);color:var(--paper);padding:9px 12px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.chip{position:absolute;left:8px;bottom:8px;background:rgba(22,34,45,.85);color:#fff;padding:3px 7px;border-radius:6px;font-size:12px}
+.toast{position:fixed;left:12px;right:12px;top:calc(60px + env(safe-area-inset-top));background:var(--ink);color:var(--paper);padding:8px 11px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-nav{position:fixed;left:0;right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--ink)}
+nav{position:fixed;inset:auto 0 0 0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--ink)}
 nav button{flex:1;border:0;border-radius:0;background:transparent;color:var(--paper);opacity:.6;min-height:0}
 nav button.on{opacity:1;background:transparent;box-shadow:inset 0 3px 0 var(--acc)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js" defer></script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
-</script>
 </head>
 <body>
 <header>
-  <h1>RoomScan</h1>
-  <div class="compass">
-    <svg id="rose" viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="20" fill="none" stroke="#16222D" stroke-opacity=".4"/>
-      <path d="M22 4 L27 22 L22 19 L17 22 Z" fill="#16222D"/>
-      <path d="M22 40 L27 22 L22 25 L17 22 Z" fill="#8A6A00"/>
-      <text x="22" y="12" font-size="6" text-anchor="middle" fill="#16222D">N</text>
+  <h1>RoomScan 2D</h1>
+  <div class="hd">
+    <svg id="rose" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="16" fill="none" stroke="#16222D" stroke-opacity=".4"/>
+      <path d="M18 3 L22 18 L18 15 L14 18Z" fill="#16222D"/>
+      <path d="M18 33 L22 18 L18 21 L14 18Z" fill="#8A6A00"/>
     </svg>
     <span id="hdg">No compass</span>
   </div>
 </header>
 
 <main>
-  <section id="t-scan" class="tab on">
+  <section id="t-plan" class="tab on">
+    <div class="row">
+      <button data-mode="wall" class="on">Wall</button>
+      <button data-mode="door">Door</button>
+      <button data-mode="window">Window</button>
+      <button data-mode="place">Furniture</button>
+      <button data-mode="move">Move</button>
+      <button data-mode="remove">Delete</button>
+      <select id="pick" aria-label="Furniture type"></select>
+    </div>
+    <div class="row">
+      <button id="bFinish">Finish walls</button>
+      <button id="bClose">Close room</button>
+      <button id="bRot">Rotate</button>
+      <button id="bVastu">Vastu grid</button>
+    </div>
+    <canvas id="plan"></canvas>
+    <h2>Walls</h2><table id="tWalls"></table>
+    <h2>Doors and windows</h2><table id="tOpen"></table>
+    <h2>Rooms</h2><table id="tRooms"></table>
+    <h2>Furniture</h2><table id="tObj"></table>
+    <div class="row">
+      <button id="ePng">Export PNG</button>
+      <button id="eJson">Export JSON</button>
+      <button id="eClear">Clear all</button>
+    </div>
+  </section>
+
+  <section id="t-scan" class="tab">
     <div class="cam">
       <video id="cam" playsinline muted></video>
       <canvas id="ov"></canvas>
@@ -77,179 +97,370 @@ nav button.on{opacity:1;background:transparent;box-shadow:inset 0 3px 0 var(--ac
       <button id="bCam" class="pri">Start camera</button>
       <button id="bCompass">Enable compass</button>
     </div>
-    <h2>Detected objects</h2>
-    <p class="note">Sizes and distances are estimates from typical object sizes. Expect about 20–30% error.</p>
-    <table id="objs"><tr><td class="note">Start the camera to detect furniture.</td></tr></table>
-
+    <h2>Detected furniture</h2>
+    <table id="tDet"></table>
+    <p class="note">Sizes and distances are estimates (about 20–30% error). Added furniture goes about 1.5 m ahead in the direction you face.</p>
     <h2>Walk and trace walls</h2>
     <div class="row">
-      <button id="bWalk" class="pri">Start walk</button>
-      <button id="bCorner" disabled>Mark corner</button>
-      <button id="bClose" disabled>Close room</button>
-      <button id="bStop" disabled>Stop</button>
+      <button id="wStart" class="pri">Start walk</button>
+      <button id="wCorner" disabled>Mark corner</button>
+      <button id="wClose" disabled>Close room</button>
+      <button id="wStop" disabled>Stop</button>
     </div>
     <label class="note">Step length (m) <input id="step" type="number" step=".05" min=".3" max="1.2"></label>
-    <p class="note">Walk the room and mark each corner. Distance comes from your steps and direction from the compass, so expect about 10–20% error. Fix lengths on the Map tab.</p>
-  </section>
-
-  <section id="t-map" class="tab">
-    <div class="row">
-      <button data-mode="wall" class="on">Draw wall</button>
-      <button data-mode="place">Place object</button>
-      <button data-mode="remove">Remove object</button>
-      <select id="pick" aria-label="Object type"></select>
-    </div>
-    <canvas id="plan"></canvas>
-    <h2>Walls</h2>
-    <table id="walls"></table>
-    <h2>Rooms</h2>
-    <table id="rooms"></table>
-    <h2>Objects</h2>
-    <table id="objsMap"></table>
-    <div class="row">
-      <button id="eJson">Export JSON</button>
-      <button id="ePng">Export PNG</button>
-      <button id="eClear">Clear all</button>
-    </div>
-  </section>
-
-  <section id="t-3d" class="tab">
-    <div id="v3d"></div>
-    <button id="bTop" class="float">Top view</button>
+    <p class="note">Steps and compass give walls to about 10–20%. Fix lengths on the Plan tab.</p>
   </section>
 </main>
 
 <nav>
-  <button data-tab="t-scan" class="on">Scan</button>
-  <button data-tab="t-map">Map</button>
-  <button data-tab="t-3d">3D</button>
+  <button data-tab="t-plan" class="on">Plan</button>
+  <button data-tab="t-scan">Scan</button>
 </nav>
 <div id="toast" class="toast" role="status"></div>
 
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
+<script>
 const $ = id => document.getElementById(id);
-const KEY = 'roomscan.map.v2', WALL_H = 2.5, PAD = 36;
-const CAT = {
-  chair: { n: 'Chair', w: .5, d: .5, h: .9, c: '#7A8B6F' },
-  couch: { n: 'Sofa', w: 2, d: .9, h: .85, c: '#5C6B7A' },
-  bed: { n: 'Bed', w: 1.5, d: 2, h: .6, c: '#A3A9B6' },
-  'dining table': { n: 'Dining table', w: 1.6, d: .9, h: .75, c: '#9C7B5B' },
-  tv: { n: 'TV', w: 1.1, d: .1, h: .65, c: '#2B2F36' },
-  refrigerator: { n: 'Fridge', w: .7, d: .7, h: 1.8, c: '#D9DDE2' },
-  'potted plant': { n: 'Plant', w: .4, d: .4, h: .8, c: '#5E8C5A' },
-  toilet: { n: 'Toilet', w: .4, d: .7, h: .8, c: '#E6E8EB' },
-  sink: { n: 'Sink', w: .5, d: .45, h: .9, c: '#C9D1D9' },
-  oven: { n: 'Oven', w: .6, d: .6, h: .9, c: '#4A4F57' },
-  bench: { n: 'Bench', w: 1.2, d: .4, h: .45, c: '#8C6E52' },
+const KEY = 'roomscan.plan.v3', PAD = 40, SNAP = .1, DOOR = .9, WIN = 1.2;
+const INK = '#16222D', PAPER = '#F7F9F5', ACC = '#8A6A00';
+// w, d = plan size (m), h = typical height (m), m = matching COCO-SSD class
+const T = {
+  sofa: { n: 'Sofa', w: 2, d: .9, h: .85, m: 'couch' },
+  bed: { n: 'Bed', w: 1.5, d: 2, h: .6, m: 'bed' },
+  table: { n: 'Dining table', w: 1.6, d: .9, h: .75, m: 'dining table' },
+  chair: { n: 'Chair', w: .5, d: .5, h: .9, m: 'chair' },
+  toilet: { n: 'Toilet', w: .4, d: .7, h: .8, m: 'toilet' },
+  sink: { n: 'Sink', w: .5, d: .45, h: .9, m: 'sink' },
+  fridge: { n: 'Fridge', w: .7, d: .7, h: 1.8, m: 'refrigerator' },
+  stove: { n: 'Stove', w: .6, d: .6, h: .9, m: 'oven' },
+  tv: { n: 'TV', w: 1.1, d: .12, h: .65, m: 'tv' },
+  plant: { n: 'Plant', w: .4, d: .4, h: .8, m: 'potted plant' },
+  wardrobe: { n: 'Wardrobe', w: 1.2, d: .6, h: 2, m: null },
 };
+const BY = {};
+for (const k in T) if (T[k].m) BY[T[k].m] = k;
+const ZN = [['NW', 'N', 'NE'], ['W', 'Brahmasthan', 'E'], ['SW', 'S', 'SE']];
 const CARD = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const card = h => CARD[Math.round(h / 22.5) % 16];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const snap = v => Math.round(v / .1) * .1;
+const snap = v => Math.round(v / SNAP) * SNAP;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const uid = () => crypto.randomUUID();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const bearing = w => (Math.atan2(w.x2 - w.x1, -(w.y2 - w.y1)) * 180 / Math.PI + 360) % 360;
-const area = pts => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p.x * q.y - q.x * p.y; }, 0)) / 2;
-const centroid = pts => ({ x: pts.reduce((a, p) => a + p.x, 0) / pts.length, y: pts.reduce((a, p) => a + p.y, 0) / pts.length });
+const area = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 2;
+const perim = p => p.reduce((s, a, i) => s + dist(a, p[(i + 1) % p.length]), 0);
+const cen = p => ({ x: p.reduce((s, a) => s + a.x, 0) / p.length, y: p.reduce((s, a) => s + a.y, 0) / p.length });
 
 // ---------- state ----------
-let S = { walls: [], rooms: [], objects: [], step: .7 };
+let S = { walls: [], rooms: [], objects: [], openings: [], step: .7 };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-let pos = { x: 0, y: 0 }, path = [], walking = false;
-let heading = null;
+let pos = { x: 0, y: 0 }, path = [], walking = false, heading = null;
+let mode = 'wall', chain = [], drag = null, selId = null, vastu = false;
 
-function toast(msg) {
+function toast(m) {
   const t = $('toast');
-  t.textContent = msg;
+  t.textContent = m;
   t.classList.add('on');
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => t.classList.remove('on'), 2600);
+  toast.t = setTimeout(() => t.classList.remove('on'), 2400);
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(S)); refresh(); }
-function refresh() { drawPlan(); drawLists(); build3D(); }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); drawPlan(); renderLists(); }
 
-// ---------- compass ----------
-function onOrientation(e) {
-  const h = e.webkitCompassHeading ?? (e.alpha == null ? null : 360 - e.alpha);
-  if (h == null || isNaN(h)) return;
-  heading = (h + 360) % 360;
-  $('rose').style.transform = `rotate(${-heading}deg)`;
-  $('hdg').textContent = `${Math.round(heading)}° ${card(heading)}`;
+// ---------- geometry helpers ----------
+function bounds() {
+  const p = [];
+  S.walls.forEach(w => p.push({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }));
+  if (!p.length) p.push({ x: -2, y: -2 }, { x: 2, y: 2 });
+  return { x0: Math.min(...p.map(a => a.x)), x1: Math.max(...p.map(a => a.x)), y0: Math.min(...p.map(a => a.y)), y1: Math.max(...p.map(a => a.y)) };
 }
-let compassOn = false;
-async function enableCompass(silent) {
-  try {
-    if (typeof DeviceOrientationEvent?.requestPermission === 'function' &&
-        (await DeviceOrientationEvent.requestPermission()) !== 'granted') {
-      throw new Error('Motion permission denied.');
-    }
-    if (!compassOn) {
-      addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', onOrientation);
-      compassOn = true;
-    }
-    setTimeout(() => { if (heading == null && !silent) toast('No compass sensor detected on this device.'); }, 1500);
-  } catch (err) { if (!silent) toast(err.message); }
+// Vastu zone: 3x3 grid over the plan, plan north = up
+function zone(p) {
+  const b = bounds(), w = (b.x1 - b.x0) || 1, h = (b.y1 - b.y0) || 1;
+  const c = clamp(Math.floor((p.x - b.x0) / w * 3), 0, 2), r = clamp(Math.floor((p.y - b.y0) / h * 3), 0, 2);
+  return ZN[r][c];
 }
-
-// ---------- walking tracer ----------
-let prevMag = 0, lastStep = 0, motionOn = false;
-function onMotion(e) {
-  const a = e.accelerationIncludingGravity;
-  if (!a) return;
-  const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = performance.now();
-  if (prevMag < 12 && m >= 12 && now - lastStep > 350) {
-    lastStep = now;
-    const r = (heading ?? 0) * Math.PI / 180;
-    pos = { x: pos.x + Math.sin(r) * S.step, y: pos.y - Math.cos(r) * S.step };
-    drawPlan();
+function nearestWall(p) {
+  let best = null;
+  for (const w of S.walls) {
+    const dx = w.x2 - w.x1, dy = w.y2 - w.y1, L2 = dx * dx + dy * dy;
+    if (!L2) continue;
+    const t = clamp(((p.x - w.x1) * dx + (p.y - w.y1) * dy) / L2, 0, 1);
+    const q = { x: w.x1 + dx * t, y: w.y1 + dy * t }, d = dist(p, q);
+    if (!best || d < best.d) best = { d, q, ang: Math.atan2(dy, dx) };
   }
-  prevMag = m;
+  return best && best.d < .4 ? best : null;
 }
-async function startWalk() {
-  try {
-    if (typeof DeviceMotionEvent?.requestPermission === 'function' &&
-        (await DeviceMotionEvent.requestPermission()) !== 'granted') throw new Error('Motion permission denied.');
-  } catch (err) { return toast(err.message); }
-  if (!motionOn) { addEventListener('devicemotion', onMotion); motionOn = true; }
-  if (heading == null) toast('No compass: steps will be measured north.');
-  walking = true;
-  path = [{ ...pos }];
-  syncWalk();
-  drawPlan();
-}
-function markCorner() {
-  const p = { ...pos }, prev = path.at(-1);
-  if (prev && dist(prev, p) > .05) S.walls.push({ x1: prev.x, y1: prev.y, x2: p.x, y2: p.y });
-  path.push(p);
-  save();
-  syncWalk();
-}
-function closeRoom() {
-  if (path.length < 3) return toast('Mark at least 3 corners first.');
-  const f = path[0], l = path.at(-1);
-  S.walls.push({ x1: l.x, y1: l.y, x2: f.x, y2: f.y });
-  S.rooms.push({ id: uid(), points: path.slice() });
-  path = [{ ...pos }];
-  save();
-  syncWalk();
-  toast('Room closed.');
-}
-function stopWalk() { walking = false; path = []; syncWalk(); drawPlan(); }
-function syncWalk() {
-  $('bWalk').disabled = walking;
-  $('bCorner').disabled = !walking;
-  $('bClose').disabled = !walking || path.length < 3;
-  $('bStop').disabled = !walking;
+function hit(p) {
+  for (const o of [...S.objects].reverse()) if (dist(p, o) <= Math.max(o.w, o.d) / 2) return { o, list: 'objects' };
+  for (const o of [...S.openings].reverse()) if (dist(p, o) <= o.w / 2 + .15) return { o, list: 'openings' };
+  return null;
 }
 
-// ---------- camera and object detection ----------
+// ---------- 2D plan ----------
+const P = $('plan'), g = P.getContext('2d');
+let W = 0, H = 0, V = { s: 50, ox: 0, oy: 0 };
+function sizeP() { const r = P.getBoundingClientRect(); W = r.width; H = r.height; P.width = W * devicePixelRatio; P.height = H * devicePixelRatio; }
+function fit() {
+  const p = [];
+  S.walls.forEach(w => p.push({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }));
+  S.objects.forEach(o => p.push(o));
+  S.openings.forEach(o => p.push(o));
+  if (walking) p.push(pos, ...path);
+  if (!p.length) p.push({ x: -2, y: -2 }, { x: 2, y: 2 });
+  const x0 = Math.min(...p.map(a => a.x)), x1 = Math.max(...p.map(a => a.x));
+  const y0 = Math.min(...p.map(a => a.y)), y1 = Math.max(...p.map(a => a.y));
+  const s = Math.min(160, (W - 2 * PAD) / Math.max(x1 - x0, 1), (H - 2 * PAD) / Math.max(y1 - y0, 1));
+  V = { s, ox: W / 2 - (x0 + x1) / 2 * s, oy: H / 2 - (y0 + y1) / 2 * s };
+}
+const toS = (x, y) => [V.ox + x * V.s, V.oy + y * V.s];
+const toW = e => { const r = P.getBoundingClientRect(); return { x: (e.clientX - r.left - V.ox) / V.s, y: (e.clientY - r.top - V.oy) / V.s }; };
+
+// Furniture symbols in local coordinates (origin at center), sizes in pixels
+function sym(k, w, d) {
+  g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 1.5;
+  g.fillRect(-w / 2, -d / 2, w, d); g.strokeRect(-w / 2, -d / 2, w, d);
+  const line = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  switch (k) {
+    case 'sofa': g.strokeRect(-w / 2, -d / 2, w, d * .25); line(-w / 6, -d / 2 + d * .25, -w / 6, d / 2); line(w / 6, -d / 2 + d * .25, w / 6, d / 2); break;
+    case 'bed': g.fillStyle = INK; g.fillRect(-w / 2, -d / 2, w, d * .06); g.fillStyle = PAPER; g.strokeRect(-w * .42, -d / 2 + d * .1, w * .36, d * .18); g.strokeRect(w * .06, -d / 2 + d * .1, w * .36, d * .18); break;
+    case 'table': g.strokeRect(-w / 2 + w * .08, -d / 2 + d * .08, w * .84, d * .84); break;
+    case 'chair': g.strokeRect(-w / 2, -d / 2, w, d * .22); break;
+    case 'toilet': g.beginPath(); g.ellipse(0, d * .1, w * .42, d * .36, 0, 0, 7); g.stroke(); g.strokeRect(-w * .36, -d / 2 + d * .04, w * .72, d * .2); break;
+    case 'sink': g.beginPath(); g.ellipse(0, 0, w * .32, d * .3, 0, 0, 7); g.stroke(); break;
+    case 'fridge': line(-w / 2, 0, w / 2, 0); break;
+    case 'stove': for (const x of [-1, 1]) for (const y of [-1, 1]) { g.beginPath(); g.arc(x * w * .25, y * d * .25, Math.min(w, d) * .12, 0, 7); g.stroke(); } break;
+    case 'tv': line(-w * .25, d * .5, w * .25, d * .5); break;
+    case 'plant': g.beginPath(); g.arc(0, 0, Math.min(w, d) / 2, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, Math.min(w, d) * .15, 0, 7); g.stroke(); break;
+    case 'wardrobe': line(0, -d / 2, 0, d / 2); break;
+  }
+}
+
+function drawPlan() {
+  if (!W) return;
+  if (!drag) fit();
+  g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '11px Roboto, system-ui, sans-serif';
+
+  if (vastu) drawVastu();
+
+  for (const r of S.rooms) {
+    g.beginPath();
+    r.points.forEach((p, i) => { const [x, y] = toS(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.closePath();
+    g.fillStyle = 'rgba(92,107,122,.13)'; g.fill();
+    const c = cen(r.points), [cx, cy] = toS(c.x, c.y);
+    g.fillStyle = ACC; g.font = 'bold 12px Roboto, system-ui, sans-serif';
+    g.fillText(`${area(r.points).toFixed(1)} m²`, cx, cy);
+    g.font = '11px Roboto, system-ui, sans-serif';
+  }
+
+  g.strokeStyle = INK; g.lineWidth = 5; g.lineCap = 'butt';
+  for (const w of S.walls) {
+    const [a, b] = toS(w.x1, w.y1), [c, d] = toS(w.x2, w.y2);
+    g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+  }
+  if (chain.length) {
+    g.setLineDash([6, 5]); g.strokeStyle = ACC; g.lineWidth = 2;
+    g.beginPath();
+    chain.forEach((p, i) => { const [x, y] = toS(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke(); g.setLineDash([]);
+  }
+
+  // openings: cut the wall, then draw the symbol
+  for (const o of S.openings) {
+    const ux = Math.cos(o.ang), uy = Math.sin(o.ang), L = o.w * V.s, nx = -uy, ny = ux;
+    const [ax, ay] = toS(o.x - ux * o.w / 2, o.y - uy * o.w / 2), [bx, by] = toS(o.x + ux * o.w / 2, o.y + uy * o.w / 2);
+    g.strokeStyle = PAPER; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.strokeStyle = INK; g.lineWidth = 1.5;
+    if (o.kind === 'door') {
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + nx * L, ay + ny * L); g.stroke();
+      g.beginPath(); g.arc(ax, ay, L, o.ang, o.ang + Math.PI / 2); g.stroke();
+    } else {
+      for (const off of [-3, 0, 3]) {
+        g.beginPath(); g.moveTo(ax + nx * off, ay + ny * off); g.lineTo(bx + nx * off, by + ny * off); g.stroke();
+      }
+    }
+    g.fillStyle = INK;
+    g.fillText(`${o.kind === 'door' ? 'Door' : 'Window'} ${o.w.toFixed(2)} m`, (ax + bx) / 2 + nx * 14, (ay + by) / 2 + ny * 14);
+  }
+
+  g.fillStyle = ACC;
+  for (const w of S.walls) {
+    const L = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+    if (L < .3) continue;
+    const [mx, my] = toS((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2);
+    g.fillText(`${L.toFixed(2)} m`, mx, my - 10);
+  }
+
+  for (const o of S.objects) {
+    const [cx, cy] = toS(o.x, o.y);
+    g.save(); g.translate(cx, cy); g.rotate(o.rot || 0);
+    sym(o.type, o.w * V.s, o.d * V.s);
+    g.restore();
+    if (o.id === selId) {
+      g.strokeStyle = ACC; g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy, Math.max(o.w, o.d) * V.s / 2 + 4, 0, 7); g.stroke();
+    }
+  }
+
+  if (walking) {
+    const [px, py] = toS(pos.x, pos.y);
+    g.setLineDash([6, 5]); g.strokeStyle = ACC; g.lineWidth = 2;
+    g.beginPath();
+    path.forEach((p, i) => { const [x, y] = toS(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.lineTo(px, py); g.stroke(); g.setLineDash([]);
+    g.fillStyle = ACC; g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill();
+    const r = (heading ?? 0) * Math.PI / 180;
+    g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.sin(r) * 26, py - Math.cos(r) * 26); g.stroke();
+  }
+
+  // north arrow and scale bar
+  g.fillStyle = INK;
+  g.beginPath(); g.moveTo(W - 22, 22); g.lineTo(W - 28, 38); g.lineTo(W - 16, 38); g.fill();
+  g.fillText('N', W - 22, 50);
+  g.strokeStyle = INK; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(16, H - 16); g.lineTo(16 + V.s, H - 16); g.stroke();
+  g.fillText('1 m', 16 + V.s / 2, H - 26);
+}
+
+function drawVastu() {
+  const b = bounds();
+  const [x0, y0] = toS(b.x0, b.y0), [x1, y1] = toS(b.x1, b.y1);
+  const cw = (x1 - x0) / 3, ch = (y1 - y0) / 3;
+  g.setLineDash([4, 4]); g.strokeStyle = ACC; g.lineWidth = 1;
+  for (let i = 1; i < 3; i++) {
+    g.beginPath(); g.moveTo(x0 + cw * i, y0); g.lineTo(x0 + cw * i, y1); g.stroke();
+    g.beginPath(); g.moveTo(x0, y0 + ch * i); g.lineTo(x1, y0 + ch * i); g.stroke();
+  }
+  g.setLineDash([]);
+  g.fillStyle = ACC;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) g.fillText(ZN[r][c], x0 + cw * (c + .5), y0 + ch * (r + .5));
+}
+
+P.addEventListener('pointerdown', e => {
+  P.setPointerCapture(e.pointerId);
+  const p = toW(e), q = { x: snap(p.x), y: snap(p.y) };
+  if (mode === 'wall') {
+    if (chain.length && dist(chain.at(-1), q) <= .05) return;
+    if (chain.length) { const l = chain.at(-1); S.walls.push({ x1: l.x, y1: l.y, x2: q.x, y2: q.y }); }
+    chain.push(q);
+    save();
+  } else if (mode === 'door' || mode === 'window') {
+    const h = nearestWall(p);
+    if (!h) return toast('Tap closer to a wall.');
+    S.openings.push({ id: uid(), kind: mode, x: h.q.x, y: h.q.y, ang: h.ang, w: mode === 'door' ? DOOR : WIN });
+    save();
+  } else if (mode === 'place') {
+    const k = $('pick').value, t = T[k];
+    S.objects.push({ id: uid(), type: k, x: q.x, y: q.y, rot: 0, w: t.w, d: t.d });
+    save();
+  } else if (mode === 'move') {
+    const h = hit(p);
+    selId = h ? h.o.id : null;
+    if (h) drag = { o: h.o, dx: p.x - h.o.x, dy: p.y - h.o.y };
+    drawPlan();
+  } else if (mode === 'remove') {
+    const h = hit(p);
+    if (h) { S[h.list] = S[h.list].filter(x => x.id !== h.o.id); save(); }
+  }
+});
+P.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = toW(e), o = drag.o;
+  if (o.kind) {
+    const h = nearestWall(p);
+    if (h) { o.x = h.q.x; o.y = h.q.y; o.ang = h.ang; }
+  } else { o.x = snap(p.x - drag.dx); o.y = snap(p.y - drag.dy); }
+  drawPlan();
+});
+const endDrag = () => { if (drag) { drag = null; save(); } };
+P.addEventListener('pointerup', endDrag);
+P.addEventListener('pointercancel', endDrag);
+
+// ---------- lists ----------
+function renderLists() {
+  $('tWalls').innerHTML = S.walls.length
+    ? '<tr><th>#</th><th>Length</th><th>Bearing</th></tr>' + S.walls.map((w, i) => {
+        const L = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }), b = bearing(w);
+        return `<tr><td>${i + 1}</td><td><input type="number" step=".01" min=".05" value="${L.toFixed(2)}" data-w="${i}"> m</td><td>${b.toFixed(0)}° ${card(b)}</td></tr>`;
+      }).join('')
+    : '<tr><td class="note">No walls yet.</td></tr>';
+  $('tOpen').innerHTML = S.openings.length
+    ? '<tr><th>Type</th><th>Width</th><th></th></tr>' + S.openings.map(o =>
+        `<tr><td>${o.kind === 'door' ? 'Door' : 'Window'}</td><td><input type="number" step=".05" min=".3" max="3" value="${o.w.toFixed(2)}" data-ow="${o.id}"> m</td><td><button data-ro="${o.id}">Remove</button></td></tr>`).join('')
+    : '<tr><td class="note">Pick Door or Window, then tap a wall.</td></tr>';
+  $('tRooms').innerHTML = S.rooms.length
+    ? '<tr><th>#</th><th>Area</th><th>Perimeter</th><th>Zone</th><th></th></tr>' + S.rooms.map((r, i) =>
+        `<tr><td>${i + 1}</td><td>${area(r.points).toFixed(2)} m²</td><td>${perim(r.points).toFixed(2)} m</td><td>${zone(cen(r.points))}</td><td><button data-rr="${i}">Remove</button></td></tr>`).join('')
+    : '<tr><td class="note">No rooms yet. Use Close room or the walk tracer.</td></tr>';
+  $('tObj').innerHTML = S.objects.length
+    ? '<tr><th>Item</th><th>W×D×H</th><th>Zone</th><th></th></tr>' + S.objects.map(o => {
+        const t = T[o.type];
+        return `<tr><td>${t.n}${o.conf ? ` <span class="note">${o.conf}%</span>` : ''}</td><td>${o.w.toFixed(2)}×${o.d.toFixed(2)}×${t.h.toFixed(2)} m</td><td>${zone(o)}</td><td><button data-ro2="${o.id}">Remove</button></td></tr>`;
+      }).join('')
+    : '<tr><td class="note">No furniture yet.</td></tr>';
+}
+$('tWalls').addEventListener('change', e => {
+  const i = e.target.dataset.w;
+  if (i == null) return;
+  const w = S.walls[+i], L0 = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+  if (!L0) return;
+  const k = clamp(+e.target.value, .05, 60) / L0;
+  w.x2 = w.x1 + (w.x2 - w.x1) * k;
+  w.y2 = w.y1 + (w.y2 - w.y1) * k;
+  save();
+});
+$('tOpen').addEventListener('change', e => {
+  const id = e.target.dataset.ow;
+  if (!id) return;
+  S.openings.find(x => x.id === id).w = clamp(+e.target.value, .3, 3);
+  save();
+});
+$('tOpen').addEventListener('click', e => {
+  const id = e.target.dataset.ro;
+  if (id) { S.openings = S.openings.filter(x => x.id !== id); save(); }
+});
+$('tRooms').addEventListener('click', e => {
+  const i = e.target.dataset.rr;
+  if (i != null) { S.rooms.splice(+i, 1); save(); }
+});
+$('tObj').addEventListener('click', e => {
+  const id = e.target.dataset.ro2;
+  if (id) { S.objects = S.objects.filter(x => x.id !== id); save(); }
+});
+
+// ---------- plan controls ----------
+for (const k in T) $('pick').append(new Option(T[k].n, k));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  chain = [];
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  drawPlan();
+}));
+$('bFinish').addEventListener('click', () => { chain = []; drawPlan(); toast('Wall chain finished.'); });
+$('bClose').addEventListener('click', () => {
+  if (chain.length < 3) return toast('Tap at least 3 corners first.');
+  const f = chain[0], l = chain.at(-1);
+  S.walls.push({ x1: l.x, y1: l.y, x2: f.x, y2: f.y });
+  S.rooms.push({ id: uid(), points: chain.slice() });
+  chain = [];
+  save();
+  toast('Room closed.');
+});
+$('bRot').addEventListener('click', () => {
+  const o = S.objects.find(x => x.id === selId);
+  if (!o) return toast('Select furniture in Move mode first.');
+  o.rot = (o.rot || 0) + Math.PI / 2;
+  save();
+});
+$('bVastu').addEventListener('click', () => { vastu = !vastu; $('bVastu').classList.toggle('on', vastu); drawPlan(); });
+
+// ---------- camera and detection ----------
 const cam = $('cam'), ov = $('ov'), og = ov.getContext('2d');
 let stream = null, model = null, timer = null, busy = false, dets = [], vw = 0, vh = 0;
-
 async function toggleCam() {
   if (stream) return stopCam();
   try {
@@ -260,344 +471,160 @@ async function toggleCam() {
     $('status').textContent = 'Loading detector…';
     if (!model) model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
     if (!stream) return;
-    $('status').textContent = 'Detecting furniture';
-    timer = setInterval(detect, 450);
-  } catch (err) {
-    stopCam();
-    $('status').textContent = `Camera: ${err.message}`;
-  }
+    $('status').textContent = 'Detecting';
+    timer = setInterval(detect, 500);
+  } catch (e) { stopCam(); $('status').textContent = 'Camera: ' + e.message; }
 }
 function stopCam() {
   clearInterval(timer);
   stream?.getTracks().forEach(t => t.stop());
-  stream = null;
-  cam.srcObject = null;
-  dets = [];
-  drawOv();
+  stream = null; cam.srcObject = null; dets = [];
   $('bCam').textContent = 'Start camera';
   $('status').textContent = 'Camera off';
-  drawDets();
+  drawOv(); drawDet();
 }
 async function detect() {
   if (busy || !model || cam.readyState < 2) return;
   busy = true;
   try {
     const preds = await model.detect(cam, 20, .4);
-    dets = preds.filter(p => CAT[p.class]);
-    vw = cam.videoWidth;
-    vh = cam.videoHeight;
-    drawOv();
-    drawDets();
+    dets = preds.filter(x => BY[x.class]);
+    vw = cam.videoWidth; vh = cam.videoHeight;
+    drawOv(); drawDet();
   } finally { busy = false; }
 }
 function drawOv() {
   const r = ov.getBoundingClientRect();
-  ov.width = r.width * devicePixelRatio;
-  ov.height = r.height * devicePixelRatio;
+  ov.width = r.width * devicePixelRatio; ov.height = r.height * devicePixelRatio;
   og.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   og.clearRect(0, 0, r.width, r.height);
   if (!vw) return;
   const s = Math.max(r.width / vw, r.height / vh), ox = (r.width - vw * s) / 2, oy = (r.height - vh * s) / 2;
-  og.font = '13px Roboto, system-ui, sans-serif';
-  og.lineWidth = 2;
-  og.strokeStyle = og.fillStyle = '#D4A017';
+  og.font = '12px Roboto, system-ui, sans-serif'; og.lineWidth = 2;
+  og.strokeStyle = og.fillStyle = ACC;
   for (const p of dets) {
     const [x, y, w, h] = p.bbox;
     og.strokeRect(ox + x * s, oy + y * s, w * s, h * s);
-    og.fillText(`${CAT[p.class].n} ${Math.round(p.score * 100)}%`, ox + x * s, Math.max(oy + y * s - 6, 12));
+    og.fillText(`${T[BY[p.class]].n} ${Math.round(p.score * 100)}%`, ox + x * s, Math.max(oy + y * s - 5, 12));
   }
 }
-
-// Width from the box's width:height ratio and the typical object height.
-// Distance from a pinhole model with focal length ≈ 0.77 × video width.
-function estimate(p) {
-  const c = CAT[p.class], [, , bw, bh] = p.bbox;
-  const w = clamp(bw / bh * c.h, .05, 6);
-  return { w, d: clamp(w * c.d / c.w, .05, 6), h: c.h, dist: .77 * vw * c.h / bh };
+// Width from the box's width:height ratio and typical height. Distance from pinhole model, focal ≈ 0.77 × width.
+function est(p) {
+  const t = T[BY[p.class]], [, , bw, bh] = p.bbox;
+  const w = clamp(bw / bh * t.h, .05, 6);
+  return { w, d: clamp(w * t.d / t.w, .05, 6), h: t.h, dist: .77 * vw * t.h / bh };
 }
-function drawDets() {
-  const rows = dets.map((p, i) => {
-    const e = estimate(p), c = CAT[p.class];
-    return `<tr><td>${esc(c.n)}</td><td>${Math.round(p.score * 100)}%</td>
-      <td>${e.w.toFixed(2)}×${e.d.toFixed(2)}×${e.h.toFixed(2)} m</td>
-      <td>~${e.dist.toFixed(1)} m</td><td><button data-i="${i}">Add</button></td></tr>`;
-  }).join('');
-  $('objs').innerHTML = dets.length
-    ? `<tr><th>Object</th><th>Conf</th><th>W×D×H</th><th>Dist</th><th></th></tr>${rows}`
+function drawDet() {
+  $('tDet').innerHTML = dets.length
+    ? '<tr><th>Item</th><th>Conf</th><th>W×D×H</th><th>Dist</th><th></th></tr>' + dets.map((p, i) => {
+        const e = est(p), t = T[BY[p.class]];
+        return `<tr><td>${t.n}</td><td>${Math.round(p.score * 100)}%</td><td>${e.w.toFixed(2)}×${e.d.toFixed(2)}×${e.h.toFixed(2)} m</td><td>~${e.dist.toFixed(1)} m</td><td><button data-a="${i}">Add</button></td></tr>`;
+      }).join('')
     : `<tr><td class="note">${stream ? 'Nothing detected yet.' : 'Start the camera to detect furniture.'}</td></tr>`;
 }
-function addObject(p) {
-  if (!p) return;
-  const e = estimate(p), c = CAT[p.class];
-  const r = (heading ?? 0) * Math.PI / 180, d = clamp(e.dist, .5, 8);
-  S.objects.push({
-    id: uid(), label: p.class, x: snap(pos.x + Math.sin(r) * d), y: snap(pos.y - Math.cos(r) * d),
-    w: e.w, d: e.d, h: e.h, c: c.c, conf: Math.round(p.score * 100), dist: +e.dist.toFixed(2),
-  });
-  save();
-  toast(`${c.n} added ${d.toFixed(1)} m ahead${heading == null ? ' (no compass, facing north)' : ''}.`);
-}
-
-// ---------- 2D plan ----------
-const P = $('plan'), g = P.getContext('2d');
-let W = 0, H = 0, view = { s: 50, ox: 0, oy: 0 }, mode = 'wall', wallStart = null;
-
-function sizePlan() {
-  const r = P.getBoundingClientRect();
-  W = r.width; H = r.height;
-  P.width = W * devicePixelRatio; P.height = H * devicePixelRatio;
-}
-function fit() {
-  const pts = [];
-  S.walls.forEach(w => pts.push({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }));
-  S.objects.forEach(o => pts.push({ x: o.x, y: o.y }));
-  if (walking) pts.push(pos, ...path);
-  if (!pts.length) pts.push({ x: -2, y: -2 }, { x: 2, y: 2 });
-  const mx = Math.min(...pts.map(p => p.x)), Mx = Math.max(...pts.map(p => p.x));
-  const my = Math.min(...pts.map(p => p.y)), My = Math.max(...pts.map(p => p.y));
-  const s = Math.min(150, (W - 2 * PAD) / Math.max(Mx - mx, 1), (H - 2 * PAD) / Math.max(My - my, 1));
-  view = { s, ox: W / 2 - (mx + Mx) / 2 * s, oy: H / 2 - (my + My) / 2 * s };
-}
-const toS = (x, y) => [view.ox + x * view.s, view.oy + y * view.s];
-const toW = e => { const r = P.getBoundingClientRect(); return { x: (e.clientX - r.left - view.ox) / view.s, y: (e.clientY - r.top - view.oy) / view.s }; };
-
-function drawPlan() {
-  if (!W) return;
-  fit();
-  g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  g.clearRect(0, 0, W, H);
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.font = '12px Roboto, system-ui, sans-serif';
-
-  for (const r of S.rooms) {
-    g.beginPath();
-    r.points.forEach((p, i) => { const [x, y] = toS(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-    g.closePath();
-    g.fillStyle = 'rgba(92,107,122,.14)';
-    g.fill();
-    const c = centroid(r.points), [cx, cy] = toS(c.x, c.y);
-    g.fillStyle = '#8A6A00';
-    g.fillText(`${area(r.points).toFixed(1)} m²`, cx, cy);
-  }
-
-  g.strokeStyle = '#16222D';
-  g.lineWidth = 4;
-  g.lineCap = 'round';
-  for (const w of S.walls) {
-    const [a, b] = toS(w.x1, w.y1), [c, d] = toS(w.x2, w.y2);
-    g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
-  }
-  g.fillStyle = '#8A6A00';
-  for (const w of S.walls) {
-    const L = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
-    if (L < .3) continue;
-    const [mx, my] = toS((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2);
-    g.fillText(`${L.toFixed(2)} m`, mx, my - 9);
-  }
-
-  for (const o of S.objects) {
-    const [cx, cy] = toS(o.x, o.y), ww = o.w * view.s, dd = o.d * view.s;
-    g.fillStyle = o.c + '80';
-    g.fillRect(cx - ww / 2, cy - dd / 2, ww, dd);
-    g.strokeStyle = '#16222D'; g.lineWidth = 1.5;
-    g.strokeRect(cx - ww / 2, cy - dd / 2, ww, dd);
-    g.fillStyle = '#16222D';
-    g.fillText(CAT[o.label]?.n ?? o.label, cx, cy);
-  }
-
-  if (walking) {
-    const [px, py] = toS(pos.x, pos.y);
-    g.setLineDash([6, 5]); g.strokeStyle = '#8A6A00'; g.lineWidth = 2;
-    g.beginPath();
-    path.forEach((p, i) => { const [x, y] = toS(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-    g.lineTo(px, py); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#8A6A00';
-    g.beginPath(); g.arc(px, py, 6, 0, Math.PI * 2); g.fill();
-    const r = (heading ?? 0) * Math.PI / 180;
-    g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.sin(r) * 28, py - Math.cos(r) * 28); g.stroke();
-  }
-  if (wallStart) {
-    const [sx, sy] = toS(wallStart.x, wallStart.y);
-    g.fillStyle = '#8A6A00';
-    g.beginPath(); g.arc(sx, sy, 5, 0, Math.PI * 2); g.fill();
-  }
-}
-
-P.addEventListener('pointerdown', e => {
-  const p = toW(e), q = { x: snap(p.x), y: snap(p.y) };
-  if (mode === 'wall') {
-    if (wallStart && dist(wallStart, q) > .05) {
-      S.walls.push({ x1: wallStart.x, y1: wallStart.y, x2: q.x, y2: q.y });
-      wallStart = null;
-      save();
-    }
-    wallStart = q;
-    drawPlan();
-  } else if (mode === 'place') {
-    const c = CAT[$('pick').value];
-    S.objects.push({ id: uid(), label: $('pick').value, x: q.x, y: q.y, w: c.w, d: c.d, h: c.h, c: c.c, conf: null, dist: null });
-    save();
-  } else if (mode === 'remove') {
-    const i = [...S.objects].reverse().findIndex(o =>
-      Math.abs(p.x - o.x) <= o.w / 2 + .2 && Math.abs(p.y - o.y) <= o.d / 2 + .2);
-    if (i >= 0) { S.objects.splice(S.objects.length - 1 - i, 1); save(); }
-  }
+$('tDet').addEventListener('click', e => {
+  const i = e.target.dataset.a;
+  if (i != null) addDet(dets[+i]);
 });
-
-// ---------- lists ----------
-function drawLists() {
-  $('walls').innerHTML = S.walls.length
-    ? `<tr><th>Wall</th><th>Length</th><th>Bearing</th></tr>` + S.walls.map((w, i) => {
-        const L = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }), b = bearing(w);
-        return `<tr><td>${i + 1}</td><td><input type="number" step=".01" min=".05" value="${L.toFixed(2)}" data-w="${i}"> m</td><td>${b.toFixed(0)}° ${card(b)}</td></tr>`;
-      }).join('')
-    : `<tr><td class="note">No walls yet. Walk the room or draw walls.</td></tr>`;
-
-  $('rooms').innerHTML = S.rooms.length
-    ? `<tr><th>Room</th><th>Area</th><th>Perimeter</th><th></th></tr>` + S.rooms.map((r, i) => {
-        const per = r.points.reduce((s, p, j) => s + dist(p, r.points[(j + 1) % r.points.length]), 0);
-        return `<tr><td>${i + 1}</td><td>${area(r.points).toFixed(2)} m²</td><td>${per.toFixed(2)} m</td><td><button data-r="${i}">Remove</button></td></tr>`;
-      }).join('')
-    : `<tr><td class="note">No rooms yet. Close a room during a walk.</td></tr>`;
-
-  $('objsMap').innerHTML = S.objects.length
-    ? `<tr><th>Object</th><th>W×D×H</th><th>Dist</th><th></th></tr>` + S.objects.map(o =>
-        `<tr><td>${esc(CAT[o.label]?.n ?? o.label)}</td><td>${o.w.toFixed(2)}×${o.d.toFixed(2)}×${o.h.toFixed(2)} m</td><td>${o.dist ? '~' + o.dist + ' m' : '—'}</td><td><button data-o="${o.id}">Remove</button></td></tr>`
-      ).join('')
-    : `<tr><td class="note">No objects yet.</td></tr>`;
+function addDet(p) {
+  const e = est(p), r = (heading ?? 0) * Math.PI / 180, d = clamp(e.dist, .5, 8), k = BY[p.class];
+  S.objects.push({ id: uid(), type: k, x: snap(pos.x + Math.sin(r) * d), y: snap(pos.y - Math.cos(r) * d), rot: 0, w: e.w, d: e.d, conf: Math.round(p.score * 100) });
+  save();
+  toast(`${T[k].n} added ${d.toFixed(1)} m ahead.`);
 }
 
-// ---------- 3D model ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-$('v3d').append(renderer.domElement);
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#E4E8E1');
-const cam3 = new THREE.PerspectiveCamera(50, 1, .1, 500);
-const orbit = new OrbitControls(cam3, renderer.domElement);
-orbit.enableDamping = true;
-scene.add(new THREE.HemisphereLight('#ffffff', '#7d8a80', 1.7));
-const sun = new THREE.DirectionalLight('#ffffff', 1);
-sun.position.set(6, 12, 8);
-scene.add(sun);
-const grp = new THREE.Group();
-scene.add(grp);
-const wallMat = new THREE.MeshStandardMaterial({ color: '#F7F7F2' });
-let fitted = false, lastBox = null;
-
-function build3D() {
-  grp.clear();
-  const box = new THREE.Box3();
-  for (const w of S.walls) {
-    const dx = w.x2 - w.x1, dy = w.y2 - w.y1, L = Math.hypot(dx, dy);
-    if (L < .01) continue;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(L, WALL_H, .12), wallMat);
-    m.position.set((w.x1 + w.x2) / 2, WALL_H / 2, (w.y1 + w.y2) / 2);
-    m.rotation.y = -Math.atan2(dy, dx);
-    grp.add(m);
-    box.expandByPoint(new THREE.Vector3(w.x1, 0, w.y1));
-    box.expandByPoint(new THREE.Vector3(w.x2, WALL_H, w.y2));
+// ---------- compass and walk tracer ----------
+function onOri(e) {
+  const h = e.webkitCompassHeading ?? (e.alpha == null ? null : 360 - e.alpha);
+  if (h == null || isNaN(h)) return;
+  heading = (h + 360) % 360;
+  $('rose').style.transform = `rotate(${-heading}deg)`;
+  $('hdg').textContent = `${Math.round(heading)}° ${card(heading)}`;
+}
+let oriOn = false;
+async function compass(silent) {
+  try {
+    if (typeof DeviceOrientationEvent?.requestPermission === 'function' && (await DeviceOrientationEvent.requestPermission()) !== 'granted') throw new Error('Motion permission denied.');
+    if (!oriOn) { addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', onOri); oriOn = true; }
+    setTimeout(() => { if (heading == null && !silent) toast('No compass sensor on this device.'); }, 1500);
+  } catch (e) { if (!silent) toast(e.message); }
+}
+let prevM = 0, lastS = 0, motOn = false;
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!a) return;
+  const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0), n = performance.now();
+  if (prevM < 12 && m >= 12 && n - lastS > 350) {
+    lastS = n;
+    const r = (heading ?? 0) * Math.PI / 180;
+    pos = { x: pos.x + Math.sin(r) * S.step, y: pos.y - Math.cos(r) * S.step };
+    drawPlan();
   }
-  for (const r of S.rooms) {
-    const shape = new THREE.Shape(r.points.map(p => new THREE.Vector2(p.x, -p.y)));
-    const f = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshStandardMaterial({ color: '#C9CFC5' }));
-    f.rotation.x = -Math.PI / 2;
-    f.position.y = .005;
-    grp.add(f);
-  }
-  for (const o of S.objects) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.d), new THREE.MeshStandardMaterial({ color: o.c }));
-    m.position.set(o.x, o.h / 2, o.y);
-    grp.add(m);
-    box.expandByPoint(new THREE.Vector3(o.x, 0, o.y));
-  }
-  if (box.isEmpty()) box.set(new THREE.Vector3(-2, 0, -2), new THREE.Vector3(2, WALL_H, 2));
-  lastBox = box;
-  if (!fitted) { fitted = true; placeCam(false); }
+  prevM = m;
 }
-function placeCam(top) {
-  const c = lastBox.getCenter(new THREE.Vector3()), s = lastBox.getSize(new THREE.Vector3());
-  const span = Math.max(s.x, s.z, 3);
-  orbit.target.copy(c);
-  cam3.position.set(c.x, top ? c.y + span * 1.4 : span * 1.2, top ? c.z + .001 : c.z + span * .9);
-  orbit.update();
+async function startWalk() {
+  try {
+    if (typeof DeviceMotionEvent?.requestPermission === 'function' && (await DeviceMotionEvent.requestPermission()) !== 'granted') throw new Error('Motion permission denied.');
+  } catch (e) { return toast(e.message); }
+  if (!motOn) { addEventListener('devicemotion', onMotion); motOn = true; }
+  if (heading == null) toast('No compass: steps measured north.');
+  walking = true;
+  path = [{ ...pos }];
+  syncW(); drawPlan();
 }
-function resize3D() {
-  const w = $('v3d').clientWidth, h = $('v3d').clientHeight;
-  if (!w || !h) return;
-  renderer.setSize(w, h, false);
-  cam3.aspect = w / h;
-  cam3.updateProjectionMatrix();
+function markC() {
+  const p = { ...pos }, l = path.at(-1);
+  if (l && dist(l, p) > .05) S.walls.push({ x1: l.x, y1: l.y, x2: p.x, y2: p.y });
+  path.push(p);
+  save(); syncW();
 }
-renderer.setAnimationLoop(() => { orbit.update(); renderer.render(scene, cam3); });
+function closeW() {
+  if (path.length < 3) return toast('Mark at least 3 corners first.');
+  const f = path[0], l = path.at(-1);
+  S.walls.push({ x1: l.x, y1: l.y, x2: f.x, y2: f.y });
+  S.rooms.push({ id: uid(), points: path.slice() });
+  path = [{ ...pos }];
+  save(); syncW(); toast('Room closed.');
+}
+function stopW() { walking = false; path = []; syncW(); drawPlan(); }
+function syncW() {
+  $('wStart').disabled = walking;
+  $('wCorner').disabled = !walking;
+  $('wClose').disabled = !walking || path.length < 3;
+  $('wStop').disabled = !walking;
+}
 
 // ---------- wiring ----------
-function show(id) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === id));
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
-  if (id === 't-map') { sizePlan(); drawPlan(); }
-  if (id === 't-3d') resize3D();
-}
-document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
-document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
-  mode = b.dataset.mode;
-  wallStart = null;
-  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
-  drawPlan();
-}));
-for (const [k, c] of Object.entries(CAT)) $('pick').append(new Option(c.n, k));
-
 $('bCam').addEventListener('click', toggleCam);
-$('bCompass').addEventListener('click', () => enableCompass(false));
-$('bWalk').addEventListener('click', startWalk);
-$('bCorner').addEventListener('click', markCorner);
-$('bClose').addEventListener('click', closeRoom);
-$('bStop').addEventListener('click', stopWalk);
+$('bCompass').addEventListener('click', () => compass(false));
+$('wStart').addEventListener('click', startWalk);
+$('wCorner').addEventListener('click', markC);
+$('wClose').addEventListener('click', closeW);
+$('wStop').addEventListener('click', stopW);
 $('step').value = S.step;
 $('step').addEventListener('change', e => { S.step = clamp(+e.target.value || .7, .3, 1.2); e.target.value = S.step; save(); });
-$('objs').addEventListener('click', e => { if (e.target.dataset.i != null) addObject(dets[+e.target.dataset.i]); });
-$('walls').addEventListener('change', e => {
-  const w = S.walls[+e.target.dataset.w];
-  if (!w) return;
-  const L0 = dist({ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
-  const k = clamp(+e.target.value, .05, 60) / L0;
-  w.x2 = w.x1 + (w.x2 - w.x1) * k;
-  w.y2 = w.y1 + (w.y2 - w.y1) * k;
-  save();
-});
-$('rooms').addEventListener('click', e => {
-  if (e.target.dataset.r == null) return;
-  S.rooms.splice(+e.target.dataset.r, 1);
-  save();
-});
-$('objsMap').addEventListener('click', e => {
-  if (!e.target.dataset.o) return;
-  S.objects = S.objects.filter(o => o.id !== e.target.dataset.o);
-  save();
-});
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === b.dataset.tab));
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.tab === 't-plan') { sizeP(); drawPlan(); }
+}));
+$('ePng').addEventListener('click', () => { drawPlan(); dl(P.toDataURL('image/png'), 'roomscan-plan.png'); });
 $('eJson').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
-  dlUrl(url, 'roomscan.json');
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const u = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+  dl(u, 'roomscan.json');
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
 });
-$('ePng').addEventListener('click', () => { drawPlan(); dlUrl(P.toDataURL('image/png'), 'roomscan-plan.png'); });
 $('eClear').addEventListener('click', () => {
-  if (!confirm('Delete all walls, rooms and objects?')) return;
-  S = { ...S, walls: [], rooms: [], objects: [] };
-  path = [];
-  pos = { x: 0, y: 0 };
-  save();
-  syncWalk();
+  if (!confirm('Delete all walls, rooms, doors, windows and furniture?')) return;
+  S = { ...S, walls: [], rooms: [], objects: [], openings: [] };
+  chain = []; path = []; pos = { x: 0, y: 0 }; selId = null;
+  save(); syncW();
 });
-$('bTop').addEventListener('click', () => placeCam(true));
-function dlUrl(url, name) { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
-
-addEventListener('resize', () => { sizePlan(); drawPlan(); resize3D(); });
-if (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') enableCompass(true);
+function dl(u, n) { const a = document.createElement('a'); a.href = u; a.download = n; a.click(); }
+addEventListener('resize', () => { sizeP(); drawPlan(); });
+if (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') compass(true);
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-syncWalk();
-refresh();
+sizeP(); syncW(); save();
 </script>
 </body>
 </html>
