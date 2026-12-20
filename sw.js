@@ -1,41 +1,24 @@
-// Network-first cache: online you get the latest version, offline the saved copy opens.
-const CACHE = 'roomscan-phone-v1';
-const SHELL = [
-  './',
-  './index.html',
-  './style.css',
-  './main.js',
-  './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-];
-const ALLOWED_HOSTS = [self.location.origin, 'https://cdn.jsdelivr.net'];
+// Network-first cache so the app opens offline after one visit.
+const CACHE = 'roomscan-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const HOSTS = [self.location.origin, 'https://cdn.jsdelivr.net'];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
-  );
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (!ALLOWED_HOSTS.includes(url.origin)) return;
-  event.respondWith(
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || !HOSTS.includes(new URL(req.url).origin)) return;
+  e.respondWith(
     fetch(req)
-      .then((res) => {
-        if (res.ok) caches.open(CACHE).then((cache) => cache.put(req, res.clone()));
-        return res;
-      })
+      .then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
       .catch(() => caches.match(req))
   );
 });
